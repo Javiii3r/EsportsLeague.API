@@ -1,6 +1,15 @@
+using Repositories;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? string.Empty;
+
+builder.Services.AddScoped<IEquipoRepository>(_ => new EquipoRepository(connectionString));
+builder.Services.AddScoped<IJugadorRepository>(_ => new JugadorRepository(connectionString));
+builder.Services.AddScoped<IVideojuegoRepository>(_ => new VideojuegoRepository(connectionString));
+builder.Services.AddScoped<ITorneoRepository>(_ => new TorneoRepository(connectionString));
+builder.Services.AddScoped<IPartidaRepository>(_ => new PartidaRepository(connectionString));
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
