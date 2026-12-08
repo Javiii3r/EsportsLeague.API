@@ -16,10 +16,35 @@ public class VideojuegoController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Videojuego>>> ObtenerTodos()
+    public async Task<ActionResult<IEnumerable<Videojuego>>> ObtenerTodos(
+        [FromQuery] string? tematica,
+        [FromQuery] bool? esCompetitivo,
+        [FromQuery] int? anoMin,
+        [FromQuery] string? ordenarPor,
+        [FromQuery] string? orden = "asc")
     {
         var videojuegos = await _repository.GetAllAsync();
-        return Ok(videojuegos);
+        IEnumerable<Videojuego> query = videojuegos;
+
+        if (!string.IsNullOrWhiteSpace(tematica))
+            query = query.Where(v => v.Tematica.Contains(tematica, StringComparison.OrdinalIgnoreCase));
+
+        if (esCompetitivo.HasValue)
+            query = query.Where(v => v.EsCompetitivo == esCompetitivo.Value);
+
+        if (anoMin.HasValue)
+            query = query.Where(v => v.AnoLanzamiento >= anoMin.Value);
+
+        bool desc = string.Equals(orden, "desc", StringComparison.OrdinalIgnoreCase);
+        query = ordenarPor?.ToLowerInvariant() switch
+        {
+            "nombre" => desc ? query.OrderByDescending(v => v.Nombre) : query.OrderBy(v => v.Nombre),
+            "anolanzamiento" => desc ? query.OrderByDescending(v => v.AnoLanzamiento) : query.OrderBy(v => v.AnoLanzamiento),
+            "tematica" => desc ? query.OrderByDescending(v => v.Tematica) : query.OrderBy(v => v.Tematica),
+            _ => desc ? query.OrderByDescending(v => v.Id) : query.OrderBy(v => v.Id)
+        };
+
+        return Ok(query.ToList());
     }
 
     [HttpGet("{id:int}")]

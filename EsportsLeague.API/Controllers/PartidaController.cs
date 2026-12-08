@@ -16,10 +16,35 @@ public class PartidaController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Partida>>> ObtenerTodos()
+    public async Task<ActionResult<IEnumerable<Partida>>> ObtenerTodos(
+        [FromQuery] bool? presencial,
+        [FromQuery] bool? finalizada,
+        [FromQuery] int? numeroRondasMin,
+        [FromQuery] string? ordenarPor,
+        [FromQuery] string? orden = "asc")
     {
         var partidas = await _repository.GetAllAsync();
-        return Ok(partidas);
+        IEnumerable<Partida> query = partidas;
+
+        if (presencial.HasValue)
+            query = query.Where(p => p.Presencial == presencial.Value);
+
+        if (finalizada.HasValue)
+            query = query.Where(p => p.Finalizada == finalizada.Value);
+
+        if (numeroRondasMin.HasValue)
+            query = query.Where(p => p.NumeroRondas >= numeroRondasMin.Value);
+
+        bool desc = string.Equals(orden, "desc", StringComparison.OrdinalIgnoreCase);
+        query = ordenarPor?.ToLowerInvariant() switch
+        {
+            "nombre" => desc ? query.OrderByDescending(p => p.Nombre) : query.OrderBy(p => p.Nombre),
+            "fechainicio" => desc ? query.OrderByDescending(p => p.FechaInicio) : query.OrderBy(p => p.FechaInicio),
+            "numerorondas" => desc ? query.OrderByDescending(p => p.NumeroRondas) : query.OrderBy(p => p.NumeroRondas),
+            _ => desc ? query.OrderByDescending(p => p.Id) : query.OrderBy(p => p.Id)
+        };
+
+        return Ok(query.ToList());
     }
 
     [HttpGet("{id:int}")]
