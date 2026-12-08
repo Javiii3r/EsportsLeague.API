@@ -12,9 +12,7 @@ services:
       - sqlserver_data:/var/opt/mssql
 
   api:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: javiilooppez/esportsleague-api:latest
     restart: unless-stopped
     depends_on:
       - sqlserver
