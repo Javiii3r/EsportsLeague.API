@@ -16,10 +16,35 @@ public class EquipoController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Equipo>>> ObtenerTodos()
+    public async Task<ActionResult<IEnumerable<Equipo>>> ObtenerTodos(
+        [FromQuery] bool? activo,
+        [FromQuery] decimal? presupuestoMin,
+        [FromQuery] string? nombre,
+        [FromQuery] string? ordenarPor,
+        [FromQuery] string? orden = "asc")
     {
         var equipos = await _repository.GetAllAsync();
-        return Ok(equipos);
+        IEnumerable<Equipo> query = equipos;
+
+        if (activo.HasValue)
+            query = query.Where(e => e.Activo == activo.Value);
+
+        if (presupuestoMin.HasValue)
+            query = query.Where(e => e.Presupuesto >= presupuestoMin.Value);
+
+        if (!string.IsNullOrWhiteSpace(nombre))
+            query = query.Where(e => e.Nombre.Contains(nombre, StringComparison.OrdinalIgnoreCase));
+
+        bool desc = string.Equals(orden, "desc", StringComparison.OrdinalIgnoreCase);
+        query = ordenarPor?.ToLowerInvariant() switch
+        {
+            "nombre" => desc ? query.OrderByDescending(e => e.Nombre) : query.OrderBy(e => e.Nombre),
+            "presupuesto" => desc ? query.OrderByDescending(e => e.Presupuesto) : query.OrderBy(e => e.Presupuesto),
+            "fechacreacion" => desc ? query.OrderByDescending(e => e.FechaCreacion) : query.OrderBy(e => e.FechaCreacion),
+            _ => desc ? query.OrderByDescending(e => e.Id) : query.OrderBy(e => e.Id)
+        };
+
+        return Ok(query.ToList());
     }
 
     [HttpGet("{id:int}")]
@@ -39,6 +64,37 @@ public class EquipoController : ControllerBase
         var equipos = await _repository.GetAllAsync();
         var activos = equipos.Where(e => e.Activo).ToList();
         return Ok(activos);
+    }
+
+    [HttpGet("estadisticas")]
+    public async Task<ActionResult<object>> ObtenerEstadisticas()
+    {
+        var equipos = await _repository.GetAllAsync();
+
+        if (equipos.Count == 0)
+        {
+            return Ok(new
+            {
+                TotalEquipos = 0,
+                EquiposActivos = 0,
+                EquiposInactivos = 0,
+                PresupuestoTotal = 0m,
+                PresupuestoPromedio = 0m,
+                PresupuestoMaximo = 0m,
+                PresupuestoMinimo = 0m
+            });
+        }
+
+        return Ok(new
+        {
+            TotalEquipos = equipos.Count,
+            EquiposActivos = equipos.Count(e => e.Activo),
+            EquiposInactivos = equipos.Count(e => !e.Activo),
+            PresupuestoTotal = equipos.Sum(e => e.Presupuesto),
+            PresupuestoPromedio = Math.Round(equipos.Average(e => e.Presupuesto), 2),
+            PresupuestoMaximo = equipos.Max(e => e.Presupuesto),
+            PresupuestoMinimo = equipos.Min(e => e.Presupuesto)
+        });
     }
 
     [HttpPost]

@@ -16,10 +16,35 @@ public class TorneoController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Torneo>>> ObtenerTodos()
+    public async Task<ActionResult<IEnumerable<Torneo>>> ObtenerTodos(
+        [FromQuery] bool? esPresencial,
+        [FromQuery] decimal? premioMin,
+        [FromQuery] string? localizacion,
+        [FromQuery] string? ordenarPor,
+        [FromQuery] string? orden = "asc")
     {
         var torneos = await _repository.GetAllAsync();
-        return Ok(torneos);
+        IEnumerable<Torneo> query = torneos;
+
+        if (esPresencial.HasValue)
+            query = query.Where(t => t.EsPresencial == esPresencial.Value);
+
+        if (premioMin.HasValue)
+            query = query.Where(t => t.Premio >= premioMin.Value);
+
+        if (!string.IsNullOrWhiteSpace(localizacion))
+            query = query.Where(t => t.Localizacion.Contains(localizacion, StringComparison.OrdinalIgnoreCase));
+
+        bool desc = string.Equals(orden, "desc", StringComparison.OrdinalIgnoreCase);
+        query = ordenarPor?.ToLowerInvariant() switch
+        {
+            "nombre" => desc ? query.OrderByDescending(t => t.Nombre) : query.OrderBy(t => t.Nombre),
+            "premio" => desc ? query.OrderByDescending(t => t.Premio) : query.OrderBy(t => t.Premio),
+            "fechainicio" => desc ? query.OrderByDescending(t => t.FechaInicio) : query.OrderBy(t => t.FechaInicio),
+            _ => desc ? query.OrderByDescending(t => t.Id) : query.OrderBy(t => t.Id)
+        };
+
+        return Ok(query.ToList());
     }
 
     [HttpGet("{id:int}")]
