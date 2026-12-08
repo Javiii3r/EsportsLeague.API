@@ -1,0 +1,401 @@
+{
+  "info": {
+    "_postman_id": "e50f7b3e-8d3a-4c92-9b1f-9001esports01",
+    "name": "EsportsLeague.API",
+    "description": "Colección oficial de pruebas para EsportsLeague.API (.NET 8 + SQL Server).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:9001",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Equipos",
+      "item": [
+        {
+          "name": "GET Todos los equipos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/equipos"
+          }
+        },
+        {
+          "name": "GET Equipos filtrados y ordenados",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/equipos?activo=true&presupuestoMin=100000&ordenarPor=presupuesto&orden=desc",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "equipos"],
+              "query": [
+                { "key": "activo", "value": "true" },
+                { "key": "presupuestoMin", "value": "100000" },
+                { "key": "ordenarPor", "value": "presupuesto" },
+                { "key": "orden", "value": "desc" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Equipo por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/equipos/1"
+          }
+        },
+        {
+          "name": "GET Equipos activos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/equipos/activos"
+          }
+        },
+        {
+          "name": "GET Estadísticas de equipos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/equipos/estadisticas"
+          }
+        },
+        {
+          "name": "POST Crear equipo",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Team Heretics\",\n  \"fechaCreacion\": \"2026-01-15T00:00:00\",\n  \"presupuesto\": 350000.00,\n  \"posicionClasificacion\": \"2º\",\n  \"activo\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/equipos"
+          }
+        },
+        {
+          "name": "PUT Actualizar equipo",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Team Heretics Pro\",\n  \"fechaCreacion\": \"2026-01-15T00:00:00\",\n  \"presupuesto\": 420000.00,\n  \"posicionClasificacion\": \"1º\",\n  \"activo\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/equipos/1"
+          }
+        },
+        {
+          "name": "DELETE Eliminar equipo",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/equipos/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Jugadores",
+      "item": [
+        {
+          "name": "GET Todos los jugadores",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/jugadores"
+          }
+        },
+        {
+          "name": "GET Jugadores filtrados y ordenados",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/jugadores?esTitular=true&salarioMin=30000&ordenarPor=salario&orden=desc",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "jugadores"],
+              "query": [
+                { "key": "esTitular", "value": "true" },
+                { "key": "salarioMin", "value": "30000" },
+                { "key": "ordenarPor", "value": "salario" },
+                { "key": "orden", "value": "desc" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Jugador por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/jugadores/1"
+          }
+        },
+        {
+          "name": "GET Jugadores por Equipo",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/jugadores/equipo/1"
+          }
+        },
+        {
+          "name": "GET Estadísticas de jugadores",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/jugadores/estadisticas"
+          }
+        },
+        {
+          "name": "POST Crear jugador",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Marcos García\",\n  \"nick\": \"KoiMaster\",\n  \"edad\": 21,\n  \"rol\": \"Mid\",\n  \"salario\": 55000.00,\n  \"esTitular\": true,\n  \"equipoId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/jugadores"
+          }
+        },
+        {
+          "name": "PUT Actualizar jugador",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Marcos García\",\n  \"nick\": \"KoiMaster\",\n  \"edad\": 22,\n  \"rol\": \"Mid\",\n  \"salario\": 62000.00,\n  \"esTitular\": true,\n  \"equipoId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/jugadores/1"
+          }
+        },
+        {
+          "name": "DELETE Eliminar jugador",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/jugadores/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Videojuegos",
+      "item": [
+        {
+          "name": "GET Todos los videojuegos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/videojuegos"
+          }
+        },
+        {
+          "name": "GET Videojuegos filtrados y ordenados",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos?esCompetitivo=true&anoMin=2010&ordenarPor=nombre&orden=asc",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos"],
+              "query": [
+                { "key": "esCompetitivo", "value": "true" },
+                { "key": "anoMin", "value": "2010" },
+                { "key": "ordenarPor", "value": "nombre" },
+                { "key": "orden", "value": "asc" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Videojuego por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/videojuegos/1"
+          }
+        },
+        {
+          "name": "GET Videojuegos competitivos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/videojuegos/competitivos"
+          }
+        },
+        {
+          "name": "POST Crear videojuego",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Valorant\",\n  \"tematica\": \"Tactical Shooter\",\n  \"anoLanzamiento\": 2020,\n  \"esMultijugador\": true,\n  \"esCompetitivo\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/videojuegos"
+          }
+        },
+        {
+          "name": "PUT Actualizar videojuego",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Valorant Champions Edition\",\n  \"tematica\": \"Tactical Shooter\",\n  \"anoLanzamiento\": 2020,\n  \"esMultijugador\": true,\n  \"esCompetitivo\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/videojuegos/1"
+          }
+        },
+        {
+          "name": "DELETE Eliminar videojuego",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/videojuegos/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Torneos",
+      "item": [
+        {
+          "name": "GET Todos los torneos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/torneos"
+          }
+        },
+        {
+          "name": "GET Torneos filtrados y ordenados",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/torneos?esPresencial=true&premioMin=50000&ordenarPor=premio&orden=desc",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "torneos"],
+              "query": [
+                { "key": "esPresencial", "value": "true" },
+                { "key": "premioMin", "value": "50000" },
+                { "key": "ordenarPor", "value": "premio" },
+                { "key": "orden", "value": "desc" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Torneo por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/torneos/1"
+          }
+        },
+        {
+          "name": "GET Torneos por Videojuego",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/torneos/videojuego/1"
+          }
+        },
+        {
+          "name": "POST Crear torneo",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Superliga Split Verano 2026\",\n  \"localizacion\": \"Madrid Arena\",\n  \"fechaInicio\": \"2026-06-01T10:00:00\",\n  \"fechaFin\": \"2026-08-15T22:00:00\",\n  \"premio\": 100000.00,\n  \"esPresencial\": true,\n  \"videojuegoId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/torneos"
+          }
+        },
+        {
+          "name": "PUT Actualizar torneo",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Superliga Split Verano 2026 Finals\",\n  \"localizacion\": \"Madrid Arena\",\n  \"fechaInicio\": \"2026-06-01T10:00:00\",\n  \"fechaFin\": \"2026-08-20T22:00:00\",\n  \"premio\": 150000.00,\n  \"esPresencial\": true,\n  \"videojuegoId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/torneos/1"
+          }
+        },
+        {
+          "name": "DELETE Eliminar torneo",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/torneos/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Partidas",
+      "item": [
+        {
+          "name": "GET Todas las partidas",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/partidas"
+          }
+        },
+        {
+          "name": "GET Partidas filtradas y ordenadas",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/partidas?finalizada=true&numeroRondasMin=3&ordenarPor=fechaInicio&orden=desc",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "partidas"],
+              "query": [
+                { "key": "finalizada", "value": "true" },
+                { "key": "numeroRondasMin", "value": "3" },
+                { "key": "ordenarPor", "value": "fechaInicio" },
+                { "key": "orden", "value": "desc" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Partida por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/partidas/1"
+          }
+        },
+        {
+          "name": "GET Partidas por Torneo",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/partidas/torneo/1"
+          }
+        },
+        {
+          "name": "POST Crear partida",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Semifinal 1 - BO5\",\n  \"presencial\": true,\n  \"fechaInicio\": \"2026-07-10T18:00:00\",\n  \"fechaFin\": \"2026-07-10T21:30:00\",\n  \"numeroJugadores\": 10,\n  \"numeroRondas\": 5,\n  \"puntosLocal\": 3,\n  \"puntosVisitante\": 1,\n  \"finalizada\": true,\n  \"torneoId\": 1,\n  \"equipoLocalId\": 1,\n  \"equipoVisitanteId\": 2\n}"
+            },
+            "url": "{{baseUrl}}/api/partidas"
+          }
+        },
+        {
+          "name": "PUT Actualizar partida",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Semifinal 1 - BO5 (Actualizada)\",\n  \"presencial\": true,\n  \"fechaInicio\": \"2026-07-10T18:00:00\",\n  \"fechaFin\": \"2026-07-10T22:00:00\",\n  \"numeroJugadores\": 10,\n  \"numeroRondas\": 5,\n  \"puntosLocal\": 3,\n  \"puntosVisitante\": 2,\n  \"finalizada\": true,\n  \"torneoId\": 1,\n  \"equipoLocalId\": 1,\n  \"equipoVisitanteId\": 2\n}"
+            },
+            "url": "{{baseUrl}}/api/partidas/1"
+          }
+        },
+        {
+          "name": "DELETE Eliminar partida",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/partidas/1"
+          }
+        }
+      ]
+    }
+  ]
+}
